@@ -8,6 +8,7 @@ Short videos about [RustyZoo](https://rustyzoo.com), an open-source engine for Z
 | 2026-10-19 | [The manual](2026-10-19/rustyzoo-the-manual-21s-landscape.mp4) | 1920×1080 | 21 s |
 | 2026-11-02 | [Promo, landscape](2026-11-02/rustyzoo-promo-30s-landscape.mp4) | 1920×1080 | 30 s |
 | 2026-11-02 | [Promo, portrait](2026-11-02/rustyzoo-promo-30s-portrait.mp4) | 1080×1920 | 30 s |
+| 2026-12-10 | [For creators](2026-12-10-creators/rustyzoo-for-creators-75s-landscape.mp4) | 1920×1080 | 75.5 s |
 
 ## Captions
 
@@ -18,6 +19,10 @@ Short videos about [RustyZoo](https://rustyzoo.com), an open-source engine for Z
 **Promo (30 s):** Remember this? Zoo Tycoon (2001), now on RustyZoo, an open-source engine written in Rust. Free play works today if you build it from source; saving games, research, scenarios and awards are on the way. Bring your own copy of the game (full game or free trial). Pre-alpha, GPL-3.0, Windows, macOS and Linux: https://rustyzoo.com
 
 The pictures come from the public [screenshots](https://github.com/RustyZoo/screenshots) gallery and the website; the music is synthesized.
+
+**For creators (75 s):** a pitch for streamers, YouTubers, retro and sim-game channels: why Zoo Tycoon (2001) on RustyZoo makes a good episode, what to show on stream (with the planned Enhanced mode and multiplayer marked as coming), and how to try it in three steps. The email blurb is in [outreach.txt](2026-12-10-creators/outreach.txt).
+
+**For creators credits:** gameplay drawn by RustyZoo, headless, from the game's own files (scenario and freeform maps, the main menu); the comparison and launcher pictures from the website. Music: the main menu themes of Zoo Tycoon and Dinosaur Digs, edited to 75 s with the cuts on the beat (90 BPM); the elephant, lion and interface sounds are the game's own. Zoo Tycoon logo, graphics and sounds (c) Microsoft; RustyZoo is not affiliated with Microsoft.
 
 **Promo credits:** pictures from the public screenshots gallery (the original game and RustyZoo), music and animal calls from the original game. Zoo Tycoon logo, graphics and sounds (c) Microsoft; RustyZoo is not affiliated with Microsoft.
 
