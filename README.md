@@ -9,6 +9,7 @@ Short videos about [RustyZoo](https://rustyzoo.com), an open-source engine for Z
 | 2026-11-02 | [Promo, landscape](2026-11-02/rustyzoo-promo-30s-landscape.mp4) | 1920×1080 | 30 s |
 | 2026-11-02 | [Promo, portrait](2026-11-02/rustyzoo-promo-30s-portrait.mp4) | 1080×1920 | 30 s |
 | 2026-12-10 | [For creators](2026-12-10-creators/rustyzoo-for-creators-75s-landscape.mp4) | 1920×1080 | 75.5 s |
+| 2026-12-10 | [What RustyZoo is, and what comes next](2026-12-10/rustyzoo-promo-88s-landscape.mp4) | 1920×1080 | 88 s |
 
 ## Captions
 
@@ -28,3 +29,7 @@ The pictures come from the public [screenshots](https://github.com/RustyZoo/scre
 
 **How the promo was made:** each scene is an HTML page in the website's style, rendered frame by frame with Playwright and encoded with ffmpeg.
 The music is the game's own main menu theme, edited to 30 s in Python with numpy, with the cuts timed to its beat (90 BPM).
+
+**What RustyZoo is (88 s, 10 December 2026):** Zoo Tycoon (2001), on a new engine. RustyZoo is a free, open-source engine written in Rust that runs your own copy of the game natively on Windows, macOS and Linux, x64 and ARM, checked against the original. The first public release is out. Enhanced, next to the Original version, already lets the game fill wide and ultrawide screens with an interface scale; a choice between the two in the launcher, multiplayer and more are planned. With thanks to our sister project zt1-engine. Bring your own copy of Zoo Tycoon (full game or free trial). Not affiliated with Microsoft. https://rustyzoo.com
+
+How it was made: the game pictures are RustyZoo's own headless captures (the wide ones in Enhanced), the comparison pair comes from the website, each scene is an HTML page in the website's style rendered frame by frame with Playwright, and the music is the game's two main menu themes, edited in Python with numpy at 90 BPM so the cuts land on the beat, with animal calls and sounds from the game. Zoo Tycoon logo, graphics and sounds (c) Microsoft; RustyZoo is not affiliated with Microsoft.
