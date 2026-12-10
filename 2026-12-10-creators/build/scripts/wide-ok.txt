@@ -1,0 +1,31 @@
+2 size 1536 864
+24 mouse 762 484
+25 down
+26 up
+27 mouse 762 484
+28 down
+29 up
+30 mouse 762 484
+31 down
+32 up
+33 mouse 762 484
+34 down
+35 up
+36 mouse 762 484
+37 down
+38 up
+39 mouse 762 484
+40 down
+41 up
+42 mouse 762 484
+43 down
+44 up
+45 mouse 762 484
+46 down
+47 up
+48 mouse 762 484
+49 down
+50 up
+51 mouse 762 484
+52 down
+53 up

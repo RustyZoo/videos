@@ -1,0 +1,288 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>RustyZoo for creators</title>
+<style>
+@font-face{font-family:Jost;src:url(fonts/jost.woff2) format("woff2");font-weight:100 900;}
+@font-face{font-family:Crimson;src:url(fonts/crimson.woff2) format("woff2");font-weight:200 900;font-style:normal;}
+@font-face{font-family:Crimson;src:url(fonts/crimson-italic.woff2) format("woff2");font-weight:200 900;font-style:italic;}
+:root{--paper:#f1e8cf;--paper-2:#e8dcbb;--ink:#1f2416;--ink-soft:#4a4c3c;--jungle:#2d4a22;--brass:#a87b22;--clay:#9c3b1f;--rule:#c5b68b;--dot:rgba(31,36,22,.07);--shadow:rgba(31,36,22,.18);--desk:#15190f}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#000}
+body{color:var(--ink);font-family:Crimson,serif}
+.abs{position:absolute}
+.scene{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;display:none}
+.paper{background-color:var(--paper);background-image:radial-gradient(var(--dot) 1px,transparent 1.3px);background-size:5px 5px}
+.view{position:absolute;overflow:hidden;background:#000}
+.view img{position:absolute;image-rendering:pixelated;left:0;top:0}
+.frame{position:absolute;border:12px solid var(--jungle);outline:2px solid var(--brass);outline-offset:-7px;box-shadow:8px 10px 0 var(--shadow);background:#000;overflow:hidden}
+.frame>img{display:block;width:100%;height:100%;image-rendering:pixelated}
+.cap{font:400 27px/1.3 Crimson,serif;color:var(--ink-soft)}
+.cap b{font:700 21px/1 Jost,sans-serif;color:var(--ink);margin-right:10px;letter-spacing:.02em}
+.runhead{position:absolute;left:60px;right:60px;top:0;height:70px;border-bottom:2px solid var(--ink);display:flex;align-items:center;gap:18px;font:500 22px/1 Jost;letter-spacing:.02em}
+.runhead b{font-weight:800;font-size:26px}
+.runhead span{color:var(--ink-soft)}
+.eyebrow{font:500 28px/1 Jost;color:var(--ink-soft);letter-spacing:.02em}
+.h{font:800 96px/.95 Jost;letter-spacing:-.035em}
+.chip{position:absolute;font:800 64px/1 Jost;letter-spacing:-.02em;padding:16px 30px 20px;white-space:nowrap;background:var(--paper);color:var(--ink);border:4px solid var(--ink);box-shadow:8px 10px 0 rgba(0,0,0,.45)}
+.chip.sub{font:italic 400 40px/1.1 Crimson;letter-spacing:0;padding:10px 26px 14px;background:var(--paper-2);border-width:3px}
+.chip.green{background:var(--jungle);color:#fbf3dc}
+.seal{position:absolute;border-radius:50%;background:var(--clay);color:#fbf3dc;display:grid;place-items:center;text-align:center;font:700 34px/1.06 Jost,sans-serif;padding:22px;
+  box-shadow:0 0 0 6px var(--paper),0 0 0 10px var(--clay),5px 8px 0 10px var(--shadow)}
+.seal small{display:block;font-weight:500;font-size:21px;margin-top:8px;line-height:1.15}
+.stamp{position:absolute;border:7px solid var(--clay);color:var(--clay);font:800 60px/1 Jost;letter-spacing:.04em;padding:12px 26px 14px;text-align:center;background:rgba(241,232,207,.92);white-space:nowrap}
+.stamp small{display:block;font:700 26px/1.1 Jost;letter-spacing:.12em;margin-top:6px}
+.item{position:absolute;left:70px;width:800px}
+.item .n{position:absolute;left:0;top:6px;width:46px;height:46px;background:var(--jungle);color:#fbf3dc;font:700 30px/46px Jost;text-align:center}
+.item .t{margin-left:70px;font:700 46px/1.1 Jost;letter-spacing:-.015em}
+.item .d{margin-left:70px;margin-top:8px;font:italic 400 32px/1.25 Crimson;color:var(--ink-soft)}
+.dl{position:absolute;display:flex;align-items:center;gap:22px;padding:18px 26px;background:var(--paper-2);border:3px solid var(--ink);box-shadow:6px 7px 0 var(--shadow);white-space:nowrap}
+.dl b{font:700 38px/1 Jost}
+.dl span{font:italic 400 28px/1 Crimson;color:var(--ink-soft)}
+.dl.soon{background:transparent;border:3px dashed var(--clay);box-shadow:none}
+.dl.soon b{color:var(--clay)}
+.lower{position:absolute;left:70px;bottom:70px;font:800 60px/1 Jost;letter-spacing:-.02em;padding:16px 30px 20px;background:var(--paper);border:4px solid var(--ink);box-shadow:8px 10px 0 rgba(0,0,0,.45);white-space:nowrap}
+.lower i{font:italic 400 42px/1 Crimson;color:var(--ink-soft);letter-spacing:0;margin-left:14px}
+.key{position:absolute;width:300px;height:280px;border:6px solid var(--ink);border-radius:26px;background:#fbf6e6;box-shadow:0 22px 0 var(--ink-soft),12px 30px 0 22px rgba(0,0,0,.18);font:800 150px/268px Jost;text-align:center;letter-spacing:-.04em}
+.ring{position:absolute;border:7px solid var(--clay);border-radius:50%}
+</style></head>
+<body>
+
+<!-- S1 hook: gameplay crops, the menu, a wide frame -->
+<div class="scene" id="s1">
+  <div class="view" id="v1" style="left:0;top:0;width:1920px;height:1080px"><img id="v1i"></div>
+  <div class="chip" id="hookQ" style="left:70px;top:70px">Looking for your next stream?</div>
+  <div class="chip sub" id="hookA" style="left:70px;bottom:120px">The 2001 zoo game many of us grew up with,</div>
+  <div class="chip sub" id="hookB" style="left:70px;bottom:120px">running natively on today's computers.</div>
+</div>
+
+<!-- S2 title -->
+<div class="scene paper" id="s2">
+  <div class="runhead"><b>RustyZoo</b><span>For streamers, YouTubers, retro and sim channels · December 2026</span></div>
+  <div class="abs" id="t2a" style="left:66px;top:150px"><div class="eyebrow">An open-source engine for</div></div>
+  <div class="abs" id="t2b" style="left:54px;top:200px;font:800 200px/.82 Jost;letter-spacing:-.045em;white-space:nowrap">Rusty<span style="color:var(--jungle)">Zoo</span></div>
+  <div class="abs" id="t2c" style="left:66px;top:400px;width:820px;font:italic 400 56px/1.12 Crimson;color:var(--ink-soft)">Zoo Tycoon (2001), on a new engine.</div>
+  <div class="abs" id="t2d" style="left:66px;top:560px;width:800px;font:500 36px/1.35 Jost">Your own copy of the game, running natively on Windows, macOS and&nbsp;Linux.</div>
+  <div class="frame" id="f2" style="left:930px;top:200px;width:924px;height:543px"><div class="view" style="left:0;top:0;width:900px;height:519px"><img id="f2i"></div></div>
+  <div class="abs cap" id="f2c" style="left:930px;top:770px;width:924px"><b>Fig. 1</b>A scenario zoo, drawn by RustyZoo from the game's own files.</div>
+  <div class="seal" id="seal2" style="left:1650px;top:120px;width:230px;height:230px">Requires Zoo&nbsp;Tycoon<small>full game<br>or free trial</small></div>
+</div>
+
+<!-- S3 why cover it -->
+<div class="scene paper" id="s3">
+  <div class="runhead"><b>RustyZoo</b><span>Chapter 1 · Why it makes a good episode</span></div>
+  <div class="abs h" style="left:66px;top:120px">Why cover it?</div>
+  <div class="item" id="i1" style="top:290px"><div class="n">1</div><div class="t">A 2001 classic, native again.</div><div class="d">Windows, macOS and Linux, on x64 and ARM. No emulator, no compatibility settings.</div></div>
+  <div class="item" id="i2" style="top:470px"><div class="n">2</div><div class="t">Faithful to the original.</div><div class="d">Same rules, same look, checked picture against picture.</div></div>
+  <div class="item" id="i3" style="top:650px"><div class="n">3</div><div class="t">Free and open source.</div><div class="d">GPL-3.0-or-later. Every change is public on&nbsp;GitHub.</div></div>
+  <div class="item" id="i4" style="top:830px"><div class="n">4</div><div class="t">Both expansions.</div><div class="d">Dinosaur Digs and Marine Mania are supported.</div></div>
+  <!-- right-hand figures -->
+  <div class="abs" id="r1" style="left:960px;top:200px;width:900px;height:800px">
+    <div class="dl" style="left:0;top:40px"><b>Windows</b><span>x64 · ARM</span></div>
+    <div class="dl" style="left:120px;top:190px"><b>macOS</b><span>Apple silicon · Intel</span></div>
+    <div class="dl" style="left:240px;top:340px"><b>Linux</b><span>AppImage · Flatpak · x64 · ARM</span></div>
+    <div class="dl soon" style="left:120px;top:520px"><b>Mac App Store</b><span>coming</span></div>
+  </div>
+  <div class="abs" id="r2" style="left:950px;top:170px;width:920px;height:820px">
+    <div class="frame" style="left:0;top:0;width:900px;height:687px">
+      <img src="img/cmp-rusty.png" class="abs" style="left:0;top:0;width:876px;height:663px">
+      <div class="abs" id="cmpClip" style="left:0;top:0;width:876px;height:663px;overflow:hidden"><img src="img/cmp-original.png" class="abs" style="left:0;top:0;width:876px;height:663px;image-rendering:pixelated"></div>
+      <div class="abs" id="cmpSeam" style="top:0;height:663px;width:0"><div class="abs" style="left:-4px;top:0;width:8px;height:663px;background:var(--ink)"></div><div class="abs" style="left:-2px;top:0;width:4px;height:663px;background:var(--paper)"></div><div class="abs" style="left:-18px;top:290px;width:36px;height:70px;background:var(--clay);border:4px solid var(--ink)"></div></div>
+      <div class="abs" style="left:16px;top:16px;font:700 24px/1 Jost;padding:8px 12px;background:var(--paper);border:3px solid var(--ink)">The original game, 2001</div>
+      <div class="abs" style="right:16px;top:16px;font:700 24px/1 Jost;padding:8px 12px;background:var(--jungle);color:#fbf3dc;border:3px solid var(--ink)">RustyZoo</div>
+    </div>
+    <div class="abs cap" style="left:0;top:712px"><b>Fig. 2</b>The same zoo and the same lion, once in each.</div>
+  </div>
+  <div class="abs" id="r3" style="left:990px;top:220px;width:860px;height:760px">
+    <div class="stamp" style="left:120px;top:40px;transform:rotate(-4deg);font-size:120px;border-width:10px;padding:18px 40px 22px">GPL-3.0<small>free and open source</small></div>
+    <div class="abs" style="left:40px;top:360px;width:800px;font:700 40px/1.3 Jost">github.com/RustyZoo/RustyZoo</div>
+    <div class="abs" style="left:40px;top:430px;width:760px;font:italic 400 36px/1.3 Crimson;color:var(--ink-soft)">The repository holds no original code, no original pictures and no original text: you bring the game.</div>
+  </div>
+  <div class="abs" id="r4" style="left:950px;top:170px;width:920px;height:820px">
+    <div class="frame" style="left:0;top:0;width:900px;height:330px"><div class="view" style="left:0;top:0;width:876px;height:306px"><img id="r4a"></div></div>
+    <div class="frame" style="left:0;top:360px;width:900px;height:330px"><div class="view" style="left:0;top:0;width:876px;height:306px"><img id="r4b"></div></div>
+    <div class="abs cap" style="left:0;top:712px"><b>Fig. 3</b>Dinosaur Digs and Marine Mania zoos, drawn by RustyZoo.</div>
+  </div>
+</div>
+
+<!-- S4 screens: faithful full screen, then the enhanced profile -->
+<div class="scene" id="s4">
+  <div class="view" id="v4w" style="left:0;top:0;width:1920px;height:1080px"><img id="v4wi"></div>
+  <div class="view" id="v4f" style="left:240px;top:0;width:1440px;height:1080px"><img id="v4fi"></div>
+  <div class="chip" id="c4a" style="left:70px;top:60px">Original: full screen, sharp on any display.</div>
+  <div class="chip sub" id="c4a2" style="left:70px;top:170px">The original 4:3 picture, enlarged with clean pixels.</div>
+  <div class="chip" id="c4b" style="left:70px;top:60px">Enhanced: it fills a wide screen.</div>
+  <div class="chip sub" id="c4b2" style="left:70px;top:170px">Pick Original or Enhanced in the launcher at start.</div>
+  <div class="stamp" id="st4" style="right:80px;bottom:90px;transform:rotate(-5deg)">COMING<small>Enhanced, in the launcher</small></div>
+</div>
+
+<!-- S5 what to show on stream -->
+<div class="scene" id="s5">
+  <div class="view" id="v5" style="left:0;top:0;width:1920px;height:1080px"><img id="v5i"></div>
+  <div class="abs paper" id="f8" style="left:0;top:0;width:1920px;height:1080px;display:none">
+    <div class="key" id="f8k" style="left:810px;top:250px">F8</div>
+    <div class="abs" style="left:0;width:1920px;top:640px;text-align:center;font:800 76px/1.05 Jost;letter-spacing:-.03em">Found a glitch live?</div>
+    <div class="abs" style="left:0;width:1920px;top:740px;text-align:center;font:italic 400 52px/1.2 Crimson;color:var(--ink-soft)">Press F8 in the game to report it, right from your stream.</div>
+  </div>
+  <div class="abs paper" id="mp" style="left:0;top:0;width:1920px;height:1080px;display:none">
+    <div class="abs" style="left:0;width:1920px;top:250px;text-align:center;font:800 120px/1 Jost;letter-spacing:-.04em">Multiplayer.</div>
+    <div class="abs" style="left:0;width:1920px;top:420px;text-align:center;font:italic 400 56px/1.25 Crimson;color:var(--ink-soft)">Co-op on one shared zoo,<br>or competing zoos side by side.</div>
+    <div class="stamp" id="stmp" style="left:810px;top:690px;transform:rotate(-4deg)">PLANNED<small>not in the game yet</small></div>
+  </div>
+  <div class="chip green" id="c5top" style="left:70px;top:60px;font-size:34px;padding:12px 22px 14px">Chapter 2 · What to show on stream</div>
+  <div class="lower" id="low"></div>
+</div>
+
+<!-- S6 try it in three steps -->
+<div class="scene paper" id="s6">
+  <div class="runhead"><b>RustyZoo</b><span>Chapter 3 · Try it in three steps</span></div>
+  <div class="item" id="j1" style="top:150px"><div class="n">1</div><div class="t">Download it.</div><div class="d">From rustyzoo.com, for Windows, macOS and Linux, on x64 and ARM.</div></div>
+  <div class="item" id="j2" style="top:400px"><div class="n">2</div><div class="t">Point it to your game.</div><div class="d">The launcher looks in the usual places (Steam, GOG, Wine, the Microsoft Games folder), or press Browse.</div></div>
+  <div class="item" id="j3" style="top:690px"><div class="n">3</div><div class="t">Press Play.</div><div class="d">No game yet? The launcher can fetch the free official trial for you.</div></div>
+  <div class="abs" id="q1" style="left:1000px;top:150px;width:860px;height:850px">
+    <div class="abs" style="left:0;top:0;font:800 64px/1 Jost;letter-spacing:-.02em">rustyzoo.com</div>
+    <div class="dl" style="left:0;top:120px"><b>Windows</b><span>64-bit, x64 or ARM</span></div>
+    <div class="dl" style="left:0;top:250px"><b>macOS</b><span>Apple silicon and Intel</span></div>
+    <div class="dl" style="left:0;top:380px"><b>Linux</b><span>AppImage, Flatpak, .tar.gz</span></div>
+    <div class="dl soon" style="left:0;top:540px"><b>Mac App Store</b><span>coming</span></div>
+  </div>
+  <div class="abs" id="q2" style="left:1000px;top:130px;width:860px;height:850px">
+    <div class="frame" style="left:0;top:0;width:804px;height:642px"><img src="img/launcher.png" style="image-rendering:auto"></div>
+    <div class="ring" id="ringTrial" style="left:25px;top:200px;width:400px;height:85px"></div>
+    <div class="ring" id="ringPlay" style="left:530px;top:545px;width:250px;height:90px"></div>
+    <div class="abs cap" style="left:0;top:668px"><b>Fig. 4</b>The launcher, when no game is found.</div>
+  </div>
+</div>
+
+<!-- S7 call to action -->
+<div class="scene paper" id="s7">
+  <div class="runhead"><b>RustyZoo</b><span>Over to you</span></div>
+  <div class="abs h" id="k1" style="left:66px;top:150px;width:900px;font-size:104px">Try it.<br>Show it.<br>Tell us what you&nbsp;find.</div>
+  <div class="abs" id="k2" style="left:70px;top:600px;width:840px;font:italic 400 40px/1.3 Crimson;color:var(--ink-soft)">It is an early release, so expect rough edges. Questions, bug reports and ideas are all welcome.</div>
+  <div class="abs" id="k3" style="left:70px;top:790px;width:860px">
+    <div style="font:600 26px/1 Jost;color:var(--ink-soft);letter-spacing:.06em">QUESTIONS ABOUT THE PROJECT</div>
+    <div style="font:700 54px/1.2 Jost;margin-top:12px;color:var(--jungle)">contact@rustyzoo.com</div>
+  </div>
+  <div class="abs" style="left:1000px;top:110px;width:2px;height:880px;background:var(--ink)"></div>
+  <div class="abs" id="k4" style="left:1060px;top:170px;width:800px;text-align:center">
+    <div style="font:800 150px/.85 Jost;letter-spacing:-.045em">Rusty<span style="color:var(--jungle)">Zoo</span></div>
+    <div style="margin-top:22px;font:500 28px/1.3 Jost;color:var(--ink-soft)">Free and open source · GPL-3.0 · written in Rust</div>
+    <div style="display:inline-block;margin-top:36px;padding:14px 36px 18px;background:var(--jungle);color:#fbf3dc;font:700 64px/1 Jost;border:4px solid var(--ink);box-shadow:6px 8px 0 var(--shadow)">rustyzoo.com</div>
+    <div style="margin-top:28px;font:500 30px/1 Jost">Windows · macOS · Linux</div>
+  </div>
+  <div class="seal" id="seal7" style="left:1340px;top:690px;width:250px;height:250px;font-size:32px">Bring your own copy<small>of Zoo Tycoon:<br>full game or free trial</small></div>
+  <div class="abs" id="k5" style="left:70px;top:1010px;width:1800px;font:400 24px/1.2 Crimson;color:var(--ink-soft)">Zoo Tycoon is a trademark of Microsoft. RustyZoo is an independent project, not affiliated with or endorsed by Microsoft or Blue Fang Games.</div>
+</div>
+
+<script src="beats.js"></script>
+<script src="clips.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const easeOut = k => 1 - Math.pow(1 - clamp(k), 3);
+const easeInOut = k => { k = clamp(k); return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+const back = k => { k = clamp(k); const c1 = 1.7, c3 = c1 + 1; return 1 + c3 * Math.pow(k - 1, 3) + c1 * Math.pow(k - 1, 2); };
+const B = k => BEATS.beats[Math.min(k, BEATS.beats.length - 1)] + Math.max(0, k - (BEATS.beats.length - 1)) * 0.6667;
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const show = (id, on) => { $(id).style.display = on ? 'block' : 'none'; };
+const pending = [];
+// natural sizes of the clips
+const SIZE = { build: [1024, 768], 'f43-scn01a': [1024, 768], menu: [1024, 768] };
+const dims = d => SIZE[d] || [1536, 864];
+// show clip `dir`, frame `idx`, in the view of `img`: game point (cx, cy) at the view centre, scale s
+function view(img, dir, idx, cx, cy, s) {
+  const [w, h] = dims(dir), n = CLIPS[dir];
+  idx = Math.max(0, Math.min(n - 1, Math.floor(idx)));
+  const src = `clips/${dir}/${String(idx).padStart(4, '0')}.jpg`;
+  if (img.getAttribute('src') !== src) { img.setAttribute('src', src); pending.push(img.decode().catch(() => {})); }
+  const vw = parseFloat(img.parentElement.style.width), vh = parseFloat(img.parentElement.style.height);
+  img.style.width = w * s + 'px'; img.style.height = h * s + 'px';
+  img.style.left = (vw / 2 - cx * s) + 'px'; img.style.top = (vh / 2 - cy * s) + 'px';
+}
+const pop = (id, t, t0, dy = 40) => { const k = prog(t, t0, t0 + .3); const e = $(id); e.style.opacity = clamp(k * 2); e.style.transform = `translateY(${(1 - back(k)) * dy}px)`; };
+const stampIn = (id, t, t0, rot = 0) => { const k = prog(t, t0, t0 + .18); const e = $(id); e.style.opacity = k > 0 ? 1 : 0; e.style.transform = `rotate(${rot}deg) scale(${lerp(2.2, 1, easeOut(k))})`; };
+const G = 15; // game steps per second
+
+window.render = async (t) => {
+  pending.length = 0;
+  const S = [[0, 12], [12, 20], [20, 44], [44, 56], [56, 84], [84, 102], [102, 999]];
+  const si = S.findIndex(([a, b]) => t >= B(a) && t < B(b));
+  ['s1', 's2', 's3', 's4', 's5', 's6', 's7'].forEach((id, i) => show(id, i === si));
+
+  if (si === 0) {             // hook
+    const i = $('v1i');
+    if (t < B(2)) view(i, 'f43-scn01a', (t) * G + 10, lerp(600, 585, t / 2), 315, lerp(2.5, 2.7, t / 1.4));
+    else if (t < B(4)) view(i, 'wide-scn25', (t - B(2)) * G + 20, 905, 255, 2.6);
+    else if (t < B(8)) view(i, 'menu', CLIPS.menu - 1, 512, 383, lerp(1.72, 1.8, prog(t, B(4), B(8))));
+    else view(i, 'wide-scn19', (t - B(8)) * G, 768, 432, lerp(1.25, 1.32, prog(t, B(8), B(12))));
+    const q = prog(t, 0.05, 0.4); $('hookQ').style.opacity = t < B(4) ? clamp(q * 2) : 0;
+    $('hookQ').style.transform = `translateX(${(1 - easeOut(q)) * -80}px)`;
+    pop('hookA', t, B(4)); pop('hookB', t, B(8));
+    show('hookA', t >= B(4) && t < B(8)); show('hookB', t >= B(8));
+  }
+  if (si === 1) {             // title
+    const t0 = B(12);
+    pop('t2a', t, t0); pop('t2b', t, t0 + .1, 60); pop('t2c', t, B(14)); pop('t2d', t, B(15));
+    const k = prog(t, t0, t0 + .45); $('f2').style.transform = `translateX(${(1 - easeOut(k)) * 1000}px) rotate(${(1 - easeOut(k)) * 4}deg)`;
+    $('f2c').style.opacity = prog(t, t0 + .4, t0 + .7);
+    view($('f2i'), 'wide-scn01a', (t - t0) * G, 640, 340, lerp(1.0, 1.08, prog(t, t0, B(20))));
+    stampIn('seal2', t, B(16), -8);
+  }
+  if (si === 2) {             // why
+    const it = [20, 26, 32, 38];
+    ['i1', 'i2', 'i3', 'i4'].forEach((id, n) => { pop(id, t, B(it[n])); const cur = t >= B(it[n]) && (n === 3 || t < B(it[n + 1])); $(id).style.opacity = t < B(it[n]) ? 0 : (cur ? 1 : .45); });
+    ['r1', 'r2', 'r3', 'r4'].forEach((id, n) => { const on = t >= B(it[n]) && (n === 3 || t < B(it[n + 1])); show(id, on); if (on) { const k = prog(t, B(it[n]), B(it[n]) + .3); $(id).style.transform = `translateX(${(1 - easeOut(k)) * 120}px)`; $(id).style.opacity = clamp(k * 2); } });
+    // the platforms drop in one by one
+    [...$('r1').children].forEach((c, n) => { const k = prog(t, B(20) + n * .3, B(20) + n * .3 + .25); c.style.opacity = k > 0 ? 1 : 0; c.style.transform = `translateY(${(1 - back(k)) * -40}px)`; });
+    // the seam sweeps across the comparison
+    const sw = prog(t, B(26) + .2, B(32) - .2); const x = 876 * (0.15 + 0.7 * (0.5 - 0.5 * Math.cos(sw * Math.PI * 2)) );
+    const sx = t < B(26) + .2 ? 876 * .15 : x; $('cmpClip').style.width = sx + 'px'; $('cmpSeam').style.left = sx + 'px';
+    view($('r4a'), 'wide-scn25', (t - B(38)) * G + 10, 905, 262, 1.6);
+    view($('r4b'), 'wide-medkids', (t - B(38)) * G + 10, 1075, 560, 1.4);
+  }
+  if (si === 3) {             // full screen, then enhanced
+    const idx = (t - B(44)) * G + 10, k = prog(t, B(50), B(50) + .35);
+    view($('v4fi'), 'f43-scn01a', idx, 512, 384, 1080 / 768);
+    view($('v4wi'), 'wide-scn01a', idx, 768, 432, 1.25);
+    const e = easeInOut(k);
+    $('v4w').style.clipPath = `inset(0 ${lerp(240, 0, e)}px 0 ${lerp(240, 0, e)}px)`; $('v4w').style.display = t >= B(50) ? 'block' : 'none';
+    $('v4f').style.opacity = t < B(50) ? 1 : 1 - e;
+    $('c4a').style.display = $('c4a2').style.display = t < B(50) ? 'block' : 'none'; pop('c4a', t, B(44)); pop('c4a2', t, B(45));
+    $('c4b').style.display = $('c4b2').style.display = t >= B(50) ? 'block' : 'none'; pop('c4b', t, B(50) + .2); pop('c4b2', t, B(51));
+    stampIn('st4', t, B(52), -5);
+  }
+  if (si === 4) {             // what to show
+    const i = $('v5i'), low = $('low');
+    const cuts = [[56, 'Build a zoo from a bare map.'], [60, 'Adopt animals, keep them happy.'],
+      [64, 'Raise dinosaurs.<i>Dinosaur Digs</i>'], [68, 'Tanks and marine shows.<i>Marine Mania</i>'], [72, ''], [78, '']];
+    let c = 0; while (c + 1 < cuts.length && t >= B(cuts[c + 1][0])) c++;
+    const t0 = B(cuts[c][0]);
+    show('mp', c === 4); show('f8', c === 5); $('v5').style.display = c >= 4 ? 'none' : 'block';
+    if (c === 0) view(i, 'build', 8 + (t - t0) * 72, 512, 360, 1.875);
+    if (c === 1) view(i, 'f43-scn01a', (t - t0) * G + 40, lerp(600, 560, prog(t, t0, B(64))), lerp(300, 380, prog(t, t0, B(64))), 2.7);
+    if (c === 2) view(i, 'wide-scn25', (t - t0) * G + 30, 905, 260, 3.0);
+    if (c === 3) view(i, 'wide-medkids', (t - t0) * G + 25, 1100, 600, 2.6);
+    if (c === 4) stampIn('stmp', t, B(74), -4);
+    if (c === 5) { const k = prog(t, t0, t0 + .25); $('f8k').style.transform = `translateY(${k < .5 ? k * 2 * 22 : (1 - k) * 2 * 22}px)`; }
+    low.innerHTML = cuts[c][1]; low.style.display = cuts[c][1] ? 'block' : 'none';
+    const k = prog(t, t0, t0 + .22); low.style.transform = `translateX(${(1 - easeOut(k)) * -900}px)`;
+    $('c5top').style.display = c >= 4 ? 'none' : 'block';
+  }
+  if (si === 5) {             // three steps
+    const st = [84, 90, 96];
+    ['j1', 'j2', 'j3'].forEach((id, n) => { pop(id, t, B(st[n])); const cur = t >= B(st[n]) && (n === 2 || t < B(st[n + 1])); $(id).style.opacity = t < B(st[n]) ? 0 : (cur ? 1 : .45); });
+    show('q1', t < B(90)); show('q2', t >= B(90));
+    [...$('q1').children].forEach((c, n) => { const k = prog(t, B(84) + n * .2, B(84) + n * .2 + .25); c.style.opacity = k > 0 ? 1 : 0; c.style.transform = `translateY(${(1 - back(k)) * -40}px)`; });
+    const k = prog(t, B(90), B(90) + .4); $('q2').style.transform = `translateX(${(1 - easeOut(k)) * 1000}px)`;
+    const r1 = prog(t, B(96), B(96) + .3), r2 = prog(t, B(98), B(98) + .3);
+    $('ringTrial').style.opacity = r1 > 0 ? 1 : 0; $('ringTrial').style.transform = `scale(${lerp(1.6, 1, easeOut(r1))})`;
+    $('ringPlay').style.opacity = r2 > 0 ? 1 : 0; $('ringPlay').style.transform = `scale(${lerp(1.6, 1, easeOut(r2))})`;
+  }
+  if (si === 6) {             // call to action
+    pop('k1', t, B(102), 60); pop('k4', t, B(103)); pop('k2', t, B(104)); pop('k3', t, B(105)); stampIn('seal7', t, B(107), -8); $('k5').style.opacity = prog(t, B(108), B(108) + .5);
+    const out = prog(t, BEATS.dur - .6, BEATS.dur); $('s7').style.filter = `brightness(${1 - out})`;
+  }
+  await Promise.all(pending);
+};
+window.ready = document.fonts.ready;
+</script>
+</body></html>

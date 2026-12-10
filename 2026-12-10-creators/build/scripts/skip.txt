@@ -1,0 +1,6 @@
+2 key escape
+6 key escape
+10 key escape
+14 key escape
+18 key escape
+22 key escape
