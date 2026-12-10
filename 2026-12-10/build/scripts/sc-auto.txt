@@ -1,0 +1,4 @@
+2 size 1536 864
+3 press 1004
+5 press 1507
+6 mouse 90 6

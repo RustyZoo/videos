@@ -1,0 +1,12 @@
+2 size 1920 1080
+3 mouse 1860 1000
+4 scroll -1 -1
+5 scroll -1 -1
+6 scroll -1 -1
+7 scroll -1 -1
+8 scroll -1 -1
+9 scroll -1 -1
+50 mouse 954 592
+51 down
+52 up
+54 mouse 1860 1000

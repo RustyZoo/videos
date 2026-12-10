@@ -1,0 +1,451 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>RustyZoo promo, December 2026</title>
+<style>
+@font-face{font-family:Jost;src:url(fonts/jost.woff2) format("woff2");font-weight:100 900;}
+@font-face{font-family:Crimson;src:url(fonts/crimson.woff2) format("woff2");font-weight:200 900;font-style:normal;}
+@font-face{font-family:Crimson;src:url(fonts/crimson-italic.woff2) format("woff2");font-weight:200 900;font-style:italic;}
+:root{--paper:#f1e8cf;--paper-2:#e8dcbb;--ink:#1f2416;--ink-soft:#4a4c3c;--jungle:#2d4a22;--brass:#a87b22;--clay:#9c3b1f;--rule:#c5b68b;--dot:rgba(31,36,22,.07);--shadow:rgba(31,36,22,.18);}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#000}
+.paper{background-color:var(--paper);background-image:radial-gradient(var(--dot) 1px,transparent 1.3px);background-size:5px 5px;color:var(--ink)}
+.scene{position:absolute;inset:0;display:none;overflow:hidden;font-family:Crimson,serif;color:var(--ink)}
+.abs{position:absolute}
+.frame{border:12px solid var(--jungle);outline:2px solid var(--brass);outline-offset:-7px;box-shadow:8px 10px 0 var(--shadow);background:#000;position:absolute;overflow:hidden}
+.frame img{display:block;width:100%;height:100%}
+.title{font:800 205px/.82 Jost,sans-serif;letter-spacing:-.045em;white-space:nowrap}
+.title span{display:inline-block}
+.title .z{color:var(--jungle)}
+.seal{position:absolute;width:210px;height:210px;border-radius:50%;background:#9c3b1f;color:#fbf3dc;display:grid;place-items:center;text-align:center;box-shadow:0 0 0 6px var(--paper),0 0 0 9px #9c3b1f,5px 8px 0 9px var(--shadow);font:700 30px/1.08 Jost,sans-serif;padding:22px}
+.seal small{display:block;font-weight:500;font-size:19px;margin-top:8px;line-height:1.15}
+.tag{position:absolute;background:var(--paper);border:2.5px solid var(--ink);padding:12px 20px 13px;font:600 34px/1 Crimson,serif;box-shadow:5px 6px 0 rgba(0,0,0,.35);white-space:nowrap;color:var(--ink)}
+.tag b{font:700 25px/1 Jost,sans-serif;margin-right:12px;letter-spacing:.02em}
+.band{position:absolute;left:50%;bottom:64px;background:var(--paper-2);border:2.5px solid var(--ink);border-left-width:14px;padding:20px 40px 26px;font:800 78px/1 Jost;letter-spacing:-.03em;white-space:nowrap;box-shadow:8px 10px 0 rgba(0,0,0,.35);color:var(--ink)}
+.band .sub{display:block;font:italic 400 36px/1.2 Crimson;letter-spacing:0;color:var(--ink-soft);margin-top:12px}
+.word{display:inline-block}
+.chap{position:absolute;left:120px;top:64px;font:500 30px/1 Jost;letter-spacing:.02em;color:var(--ink-soft)}
+.chap b{color:var(--clay);font-weight:700;margin-right:10px}
+.h1{position:absolute;font:800 104px/.95 Jost;letter-spacing:-.035em}
+.lead{position:absolute;font:italic 400 44px/1.25 Crimson;color:var(--ink-soft)}
+.cap{font:400 30px/1.35 Crimson,serif;color:var(--ink-soft)}
+.cap b{font:700 24px/1 Jost,sans-serif;color:var(--ink);margin-right:10px;letter-spacing:.02em}
+.card{position:absolute;background:var(--paper-2);border:2.5px solid var(--ink);box-shadow:7px 9px 0 var(--shadow);padding:30px 34px}
+.card .n{font:800 60px/1 Jost;letter-spacing:-.03em}
+.card .l{font:italic 400 34px/1.3 Crimson;color:var(--ink-soft);margin-top:14px}
+.card .k{font:700 30px/1.2 Jost;color:var(--jungle);margin-top:14px}
+.row{display:flex;align-items:baseline;gap:22px;font:600 42px/1.25 Jost;margin-bottom:26px}
+.row i{font-style:normal;color:var(--clay);font-weight:800;min-width:46px}
+.stamp{display:inline-block;border:5px solid currentColor;padding:6px 18px 8px;font:800 44px/1 Jost;letter-spacing:.04em;transform:rotate(-4deg)}
+.chip{position:absolute;border:2.5px solid var(--ink);background:var(--paper);padding:14px 26px;font:600 34px/1 Jost;white-space:nowrap;box-shadow:5px 6px 0 var(--shadow)}
+.todo{display:flex;align-items:center;gap:22px;font:600 38px/1.15 Jost;margin-bottom:24px;white-space:nowrap}
+.todo .box{width:34px;height:34px;border:4px solid var(--ink);flex:none;background:var(--paper)}
+.todo em{font:italic 500 30px/1 Crimson;color:var(--clay);margin-left:6px}
+</style></head>
+<body>
+
+<!-- S1 hook: the menu -->
+<div class="scene" id="s1" style="background:#000">
+  <img id="s1img" src="img/menu-art.png" class="abs" style="left:0;top:-180px;width:1920px;height:1440px">
+  <div class="abs" id="s1tag" style="left:50%;top:735px;background:var(--paper);border:4px solid var(--ink);padding:22px 44px 28px;font:800 104px/1 Jost;letter-spacing:-.03em;box-shadow:10px 12px 0 rgba(0,0,0,.45);white-space:nowrap">Remember this?</div>
+</div>
+
+<!-- S2 4:3 to widescreen -->
+<div class="scene" id="s2" style="background:#000">
+  <img id="s2a" class="abs clip" style="left:240px;top:0;width:1440px;height:1080px">
+  <img id="s2b" class="abs clip" style="left:0;top:0;width:1920px;height:1080px">
+  <div class="abs" id="s2barL" style="left:0;top:0;width:240px;height:1080px;background:#000"></div>
+  <div class="abs" id="s2barR" style="right:0;top:0;width:240px;height:1080px;background:#000"></div>
+  <div class="abs" id="s2flash" style="inset:0;background:#fff"></div>
+  <div class="tag" id="s2t1" style="left:280px;top:44px"><b>2001</b>Zoo Tycoon, 4:3.</div>
+  <div class="tag" id="s2t2" style="left:44px;top:44px"><b>RustyZoo</b>The same zoo, filling the screen.</div>
+  <div class="band" id="s2band"><span class="word" id="s2w1">Native.</span> <span class="word" id="s2w2" style="color:var(--jungle)">Widescreen.</span> <span class="word" id="s2w3">No emulator.</span></div>
+</div>
+
+<!-- S3 cover -->
+<div class="scene paper" id="s3">
+  <div class="abs" id="s3run" style="left:120px;right:120px;top:0;height:74px;display:flex;align-items:center;gap:22px;font:500 26px/1 Jost;letter-spacing:.02em">
+    <b style="font-weight:800;font-size:31px;letter-spacing:-.01em">RustyZoo</b><span style="color:var(--ink-soft)">User's Guide · December 2026 edition</span>
+  </div>
+  <div class="abs" id="s3rule" style="left:0;top:74px;height:3px;background:var(--ink)"></div>
+  <div class="abs title" id="s3title" style="left:112px;top:300px;font-size:168px"></div>
+  <div class="abs" id="s3strap" style="left:120px;top:520px;width:760px;font:italic 400 56px/1.22 Crimson;color:var(--ink-soft)">Zoo Tycoon (2001), on a new&nbsp;engine.</div>
+  <div class="abs" id="s3sub" style="left:122px;top:700px;font:700 30px/1.5 Jost;letter-spacing:.02em;color:var(--jungle)">Open source · written in Rust<br><span style="color:var(--ink-soft);font-weight:500">Free play, scenarios, saves: the first release is out.</span></div>
+  <div class="frame" id="s3fig" style="left:960px;top:260px;width:860px;height:484px"><img id="s3img" class="clip"></div>
+  <div class="abs cap" id="s3cap" style="left:960px;top:774px;width:860px"><b>Fig. 1</b>Drawn by RustyZoo from the game's own files.</div>
+  <div class="seal" id="s3seal" style="left:1680px;top:150px">Requires Zoo&nbsp;Tycoon<small>full game<br>or free trial</small></div>
+</div>
+
+<!-- S4 platforms -->
+<div class="scene paper" id="s4">
+  <div class="chap" id="s4chap"><b>Chapter 1</b>What RustyZoo is</div>
+  <div class="h1" id="s4h" style="left:120px;top:140px">Runs natively.</div>
+  <div class="lead" id="s4l" style="left:122px;top:262px;width:1500px">A real program for today's systems: no emulator, no compatibility settings.</div>
+  <div class="card" id="s4c0" style="left:120px;top:400px;width:530px;height:300px"><div class="n">Windows</div><div class="k">x64 and ARM</div><div class="l">Windows 11, 64-bit</div></div>
+  <div class="card" id="s4c1" style="left:695px;top:400px;width:530px;height:300px"><div class="n">macOS</div><div class="k">Apple silicon and Intel</div><div class="l">one app, signed and notarized</div></div>
+  <div class="card" id="s4c2" style="left:1270px;top:400px;width:530px;height:300px"><div class="n">Linux</div><div class="k">x64 and ARM</div><div class="l">AppImage, Flatpak or .tar.gz</div></div>
+  <div class="chip" id="s4p1" style="left:120px;top:790px">Full screen, sharp pixels on high-density displays</div>
+  <div class="chip" id="s4p2" style="left:120px;top:890px;border-style:dashed;color:var(--clay);border-color:var(--clay)">Mac App Store · coming</div>
+</div>
+
+<!-- S5 faithful slider -->
+<div class="scene" id="s5" style="background:#000">
+  <div class="abs" style="inset:0;overflow:hidden"><img id="s5ia" src="img/cmp-original.png" class="abs" style="width:1920px;height:1440px;left:0;top:-180px"></div>
+  <div class="abs" id="s5b" style="inset:0;overflow:hidden"><img id="s5ib" src="img/cmp-rustyzoo.png" class="abs" style="width:1920px;height:1440px;left:0;top:-180px"></div>
+  <div class="abs" id="s5div" style="top:0;bottom:0;width:0">
+    <div class="abs" style="left:-3px;top:0;bottom:0;width:6px;background:var(--ink)"></div>
+    <div class="abs" style="left:-2px;top:0;bottom:0;width:4px;background:var(--paper)"></div>
+    <div class="abs" style="left:-20px;top:420px;width:40px;height:80px;background:var(--clay);border:4px solid var(--ink)"></div>
+  </div>
+  <div class="tag" id="s5t1" style="left:48px;top:48px"><b>Fig. 2.1</b>The original game, 2001.</div>
+  <div class="tag" id="s5t2" style="right:48px;top:48px"><b>Fig. 2.2</b>RustyZoo.</div>
+  <div class="band" id="s5band"><span class="word" id="s5w1">Same rules.</span> <span class="word" id="s5w2">Same timing.</span><span class="sub" id="s5sub">Checked against the original, picture against picture.</span></div>
+</div>
+
+<!-- S6 original bugs -->
+<div class="scene paper" id="s6">
+  <div class="chap" id="s6chap"><b>Chapter 1</b>What RustyZoo is</div>
+  <div class="h1" id="s6h" style="left:120px;top:140px">And the original's bugs?</div>
+  <div class="abs" id="s6r0" style="left:120px;top:330px;width:860px"><div style="font:700 44px/1 Jost">Crashes</div><div style="margin-top:14px"><span class="stamp" style="color:var(--jungle)">FIXED</span></div><div class="cap" style="margin-top:12px;font-size:32px">RustyZoo does not crash where the original did.</div></div>
+  <div class="abs" id="s6r1" style="left:120px;top:560px;width:860px"><div style="font:700 44px/1 Jost">Everything else</div><div style="margin-top:14px"><span class="stamp" style="color:var(--brass)">KEPT</span></div><div class="cap" style="margin-top:12px;font-size:32px">faithful to 2001, and each one logged: 85 so far.</div></div>
+  <div class="abs" id="s6r2" style="left:120px;top:790px;width:860px"><div style="font:700 44px/1 Jost">Fixes as options</div><div style="margin-top:14px"><span class="stamp" style="color:var(--clay)">COMING</span></div><div class="cap" style="margin-top:12px;font-size:32px">in Enhanced, see chapter 2.</div></div>
+  <div class="card" id="s6list" style="left:1040px;top:330px;width:760px;padding:34px 40px">
+    <div style="font:700 26px/1 Jost;letter-spacing:.06em;color:var(--clay)">FROM THE ORIGINAL BUGS LIST</div>
+    <div id="s6items" style="margin-top:22px;font:italic 400 36px/1.3 Crimson"></div>
+  </div>
+</div>
+
+<!-- S7 full game -->
+<div class="scene paper" id="s7">
+  <div class="chap" id="s7chap"><b>Chapter 1</b>What RustyZoo is</div>
+  <div class="h1" id="s7h" style="left:120px;top:140px">The whole game.</div>
+  <div class="abs" id="s7list" style="left:122px;top:320px;width:820px"></div>
+  <div class="frame" id="s7fig" style="left:980px;top:150px;width:840px;height:630px"><img id="s7img" class="clip"></div>
+  <div class="abs cap" id="s7cap" style="left:980px;top:810px;width:840px"><b id="s7no">Fig. 3.1</b><span id="s7ct"></span></div>
+</div>
+
+<!-- S8 comforts -->
+<div class="scene paper" id="s8">
+  <div class="chap" id="s8chap"><b>Chapter 1</b>What RustyZoo is</div>
+  <div class="h1" id="s8h" style="left:120px;top:140px">Made for today.</div>
+  <div class="abs" id="s8list" style="left:122px;top:320px;width:900px"></div>
+  <div class="frame" id="s8fig" style="left:1110px;top:180px;width:700px;height:554px;background:var(--paper-2)"><img src="img/launcher.png"></div>
+  <div class="abs cap" id="s8cap" style="left:1110px;top:764px;width:700px"><b>Fig. 4</b>The launcher, at the first start.</div>
+</div>
+
+<!-- S9 enhanced -->
+<div class="scene paper" id="s9">
+  <div class="chap" id="s9chap"><b>Chapter 2</b>Enhanced</div>
+  <div class="frame" id="s9card" style="left:1060px;top:190px;width:740px;height:560px;background:var(--paper-2);border-color:#2d6a22">
+    <div style="background:#3d7a2e;color:#fff;font:700 40px/1 Jost;padding:22px 30px;border-bottom:4px solid #2d4a22">RustyZoo</div>
+    <div style="padding:30px 36px;font:600 34px/1.2 Jost;color:var(--ink)">
+      <div style="font:700 34px/1 Jost;margin-bottom:26px">Play the game as:</div>
+      <div style="display:flex;gap:20px;align-items:flex-start;margin-bottom:26px"><div style="width:34px;height:34px;border-radius:50%;border:4px solid var(--ink);flex:none;margin-top:2px"></div><div>Original<div style="font:italic 400 30px/1.25 Crimson;color:var(--ink-soft)">exactly as in 2001</div></div></div>
+      <div style="display:flex;gap:20px;align-items:flex-start"><div style="width:34px;height:34px;border-radius:50%;border:4px solid var(--ink);flex:none;margin-top:2px;display:grid;place-items:center"><div id="s9dot" style="width:16px;height:16px;border-radius:50%;background:var(--ink)"></div></div><div>Enhanced<div style="font:italic 400 30px/1.25 Crimson;color:var(--ink-soft)">wide screens, interface scale, more to come</div></div></div>
+    </div>
+    <div class="abs" style="right:26px;bottom:26px;color:var(--clay)"><span class="stamp" style="font-size:36px">COMING</span></div>
+  </div>
+  <div class="abs cap" id="s9cap" style="left:1060px;top:780px;width:740px"><b>Fig. 5</b>Sketch of the choice at start, in the launcher. Coming soon.</div>
+  <div class="h1" id="s9h" style="left:120px;top:190px;font-size:112px;width:880px">Beyond the original.</div>
+  <div class="lead" id="s9l" style="left:122px;top:440px;width:860px">Both versions in one download. Original stays exactly as it was; Enhanced takes the same game to today's screens.</div>
+  <div class="abs" id="s9dark" style="inset:0;background:#0c0f08;overflow:hidden">
+    <div class="abs" style="left:0;top:135px;width:1920px;height:810px;overflow:hidden"><img id="s9img" class="abs clip" style="left:0;top:0;width:1920px;height:810px"></div>
+    <div class="tag" id="s9t" style="left:44px;top:44px"><b>2560 × 1080</b>The game fills the whole screen.</div>
+    <div class="band" id="s9band" style="bottom:40px"><span class="word" id="s9w1">Wide.</span> <span class="word" id="s9w2" style="color:var(--jungle)">Ultrawide.</span> <span class="word" id="s9w3">Any window.</span></div>
+  </div>
+</div>
+
+<!-- S10 interface scale -->
+<div class="scene" id="s10" style="background:#000">
+  <img id="s10a" src="img/scale-small.jpg" class="abs" style="inset:0;width:1920px;height:1080px">
+  <img id="s10b" src="img/scale-auto.jpg" class="abs" style="inset:0;width:1920px;height:1080px">
+  <img id="s10c" src="img/scale-large.jpg" class="abs" style="inset:0;width:1920px;height:1080px">
+  <div class="abs" id="s10panel" style="right:48px;bottom:120px;background:var(--paper);border:3px solid var(--ink);box-shadow:8px 10px 0 rgba(0,0,0,.4);padding:26px 32px 30px">
+    <div style="font:800 56px/1 Jost;letter-spacing:-.02em">Interface scale</div>
+    <div style="display:flex;margin-top:22px;border:3px solid var(--ink)" id="s10seg">
+      <div style="font:700 36px/1 Jost;padding:14px 30px">Small</div><div style="font:700 36px/1 Jost;padding:14px 30px;border-left:3px solid var(--ink);border-right:3px solid var(--ink)">Auto</div><div style="font:700 36px/1 Jost;padding:14px 30px">Large</div>
+    </div>
+    <div style="font:italic 400 32px/1.25 Crimson;color:var(--ink-soft);margin-top:16px;width:520px">or any step of 0.25, for 4K and Retina screens.</div>
+  </div>
+</div>
+
+<!-- S11 planned -->
+<div class="scene paper" id="s11">
+  <div class="chap" id="s11chap"><b>Chapter 2</b>Enhanced</div>
+  <div class="h1" id="s11h" style="left:120px;top:140px">Coming next.</div>
+  <div class="abs" id="s11stamp" style="left:880px;top:142px;color:var(--clay)"><span class="stamp" style="font-size:40px">PLANNED · NOT IN THE GAME YET</span></div>
+  <div class="abs" id="s11g0" style="left:122px;top:340px;width:820px"></div>
+  <div class="abs" id="s11g1" style="left:1000px;top:340px;width:820px"></div>
+
+</div>
+
+<!-- S15 multiplayer -->
+<div class="scene paper" id="s15">
+  <div class="chap" id="s15chap"><b>Chapter 2</b>Enhanced</div>
+  <div class="h1" id="s15h" style="left:120px;top:140px">Play together.</div>
+  <div class="abs" id="s15stamp" style="left:880px;top:142px;color:var(--clay)"><span class="stamp" style="font-size:40px">PLANNED · NOT IN THE GAME YET</span></div>
+  <div class="card" id="s15c0" style="left:120px;top:340px;width:820px;height:250px"><div class="n" style="font-size:54px">Co-op</div><div class="l">one shared zoo, built together</div></div>
+  <div class="card" id="s15c1" style="left:980px;top:340px;width:820px;height:250px"><div class="n" style="font-size:54px">Competitive</div><div class="l">your zoos side by side</div></div>
+  <div class="card" id="s15c2" style="left:120px;top:640px;width:820px;height:250px"><div class="n" style="font-size:54px">Lobby</div><div class="l">join a friend with an invite code</div></div>
+  <div class="card" id="s15c3" style="left:980px;top:640px;width:820px;height:250px"><div class="n" style="font-size:54px">Spectators</div><div class="l">watch a game, or a replay, together</div></div>
+</div>
+
+<!-- S12 sister project -->
+<div class="scene paper" id="s12">
+  <div class="chap" id="s12chap"><b>Thanks</b>A sister project</div>
+  <div class="card" id="s12a" style="left:200px;top:180px;width:560px;height:250px;text-align:center"><div class="n">RustyZoo</div><div class="k">Rust</div><div class="l">this engine</div></div>
+  <svg class="abs" id="s12heart" style="left:870px;top:215px;overflow:visible" width="180" height="170" viewBox="-4 -4 40 38"><path d="M16 29 C 6 21 0 15 0 8.5 C 0 3.5 4 0 8.5 0 C 11.8 0 14.6 1.9 16 4.6 C 17.4 1.9 20.2 0 23.5 0 C 28 0 32 3.5 32 8.5 C 32 15 26 21 16 29 Z" fill="#9c3b1f" stroke="#1f2416" stroke-width="1.2"/></svg>
+  <div class="card" id="s12b" style="left:1160px;top:180px;width:560px;height:250px;text-align:center"><div class="n">zt1-engine</div><div class="k">C++</div><div class="l">our sister project</div></div>
+  <div class="h1" id="s12h" style="left:0;right:0;top:520px;text-align:center;font-size:96px">Same goal, a different road.</div>
+  <div class="lead" id="s12l" style="left:260px;right:260px;top:650px;text-align:center">It was the first project to cite RustyZoo, and its work helped us move faster. Thank you!</div>
+  <div class="abs" id="s12url" style="left:50%;top:850px;font:700 44px/1 Jost;background:var(--jungle);color:var(--paper);padding:18px 34px 22px;border:3px solid var(--ink);box-shadow:6px 8px 0 var(--shadow);white-space:nowrap">github.com/AlexC1991/zt1-engine</div>
+</div>
+
+<!-- S13 outro -->
+<div class="scene paper" id="s13">
+  <div class="abs" id="s13left" style="left:120px;top:150px;width:780px">
+    <div style="font:500 28px/1 Jost;color:var(--ink-soft);letter-spacing:.02em">Getting started</div>
+    <div style="font:800 96px/.98 Jost;letter-spacing:-.035em;margin-top:22px">Bring your own copy of Zoo&nbsp;Tycoon.</div>
+    <div style="font:italic 400 44px/1.25 Crimson;color:var(--ink-soft);margin-top:40px">Full game or free trial. RustyZoo ships none of the game's files.</div>
+  </div>
+  <div class="abs" id="s13legal" style="left:120px;top:960px;font:500 26px/1 Jost;color:var(--ink-soft)">RustyZoo is not affiliated with Microsoft. Zoo Tycoon and its pictures and sounds belong to their owners.</div>
+  <div class="abs" style="left:1000px;top:120px;width:3px;height:820px;background:var(--ink)"></div>
+  <div class="abs title" id="s13title" style="left:1070px;top:260px;font-size:150px"></div>
+  <div class="abs" id="s13meta" style="left:1072px;top:420px;width:760px;font:500 30px/1.5 Jost;color:var(--ink-soft)">Free and open source · GPL-3.0 · written in Rust<br>Windows · macOS · Linux</div>
+  <div class="abs" id="s13url" style="left:1072px;top:570px;font:800 78px/1 Jost;background:var(--jungle);color:var(--paper);padding:20px 40px 28px;border:3px solid var(--ink);box-shadow:8px 10px 0 var(--shadow);letter-spacing:-.02em">rustyzoo.com</div>
+  <div class="abs" id="s13stamp" style="left:1080px;top:760px;color:var(--clay)"><span class="stamp" style="font-size:46px">OUT NOW<br><span style="font:700 24px/1.2 Jost;letter-spacing:.08em">FIRST PUBLIC RELEASE</span></span></div>
+</div>
+
+<script>
+const BEAT = 0.66675, BPS = 1 / BEAT;
+const b = n => n * BEAT;
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, c = 1) => Math.min(c, Math.max(a, x));
+const lerp = (a, c, k) => a + (c - a) * k;
+const easeOut = k => 1 - Math.pow(1 - clamp(k), 3);
+const easeInOut = k => { k = clamp(k); return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+const back = k => { k = clamp(k); const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(k - 1, 3) + c1 * Math.pow(k - 1, 2); };
+const prog = (t, a, c) => clamp((t - a) / (c - a));
+function set(el, o, tf) { el.style.opacity = o; if (tf !== undefined) el.style.transform = tf; }
+// pop in at beat n: returns k (0..1, overshoot) for a short spring
+const pop = (t, n, d = .3) => back(prog(t, b(n), b(n) + d));
+const fin = (t, n, d = .3) => easeOut(prog(t, b(n), b(n) + d));
+function popIn(el, t, n, dy = 40, extra = '') { const k = pop(t, n); set(el, clamp(k * 3), `translateY(${lerp(dy, 0, k)}px) ${extra}`); }
+
+const CLIPS = { c43: 120, cwide: 140, cultra: 150, kidswide: 126, lion: 401, dolphin: 330, heli: 200 };
+const pend = [];
+function clip(img, name, lt, start = 0, fps = 15) {
+  const n = CLIPS[name];
+  const i = clamp(start + Math.floor(lt * fps), 0, n - 1);
+  const src = `clips/${name}/${String(i).padStart(4, '0')}.jpg`;
+  if (img.getAttribute('src') !== src) { img.setAttribute('src', src); pend.push(img.decode().catch(() => {})); }
+}
+function letters(el) {
+  el.innerHTML = [...'RustyZoo'].map((c, i) => `<span class="${i >= 5 ? 'z' : ''}">${c}</span>`).join('');
+  return [...el.children];
+}
+const L3 = letters($('s3title')), L13 = letters($('s13title'));
+
+const BUGS = ['A trash can never shows its full picture.', 'One freeform award can never be won.', 'Guests lose happiness at every trash check, litter or not.', 'After a rotation, the minimap keeps the old picture.'];
+$('s6items').innerHTML = BUGS.map(x => `<div style="margin-bottom:16px;padding-left:28px;text-indent:-28px">– ${x}</div>`).join('');
+const S6I = [...$('s6items').children];
+
+const FULL = ['Freeform zoos, scenarios and tutorials', 'Dinosaur Digs and Marine Mania', 'Saves that the original can open'];
+$('s7list').innerHTML = FULL.map((x, i) => `<div class="row" style="margin-bottom:34px"><i>${i + 1}</i><span>${x}</span></div>`).join('');
+const S7R = [...$('s7list').children];
+const S7C = [['lion', 'Guests at the lion exhibit.', 120], ['dolphin', 'A show tank, from Marine Mania.', 250], ['heli', 'The DRT base and its helicopter, from Dinosaur Digs.', 40]];
+
+const COMF = ['Finds your copy, or fetches the free official trial.', 'Crash reports and F8 bug reports, only if you say yes.'];
+$('s8list').innerHTML = COMF.map((x, i) => `<div class="row" style="font-size:42px;margin-bottom:34px"><i>${i + 1}</i><span>${x}</span></div>`).join('');
+const S8R = [...$('s8list').children];
+
+const TODO = [
+  [['Fixes for the original\'s bugs, as options'], ['Faster game speeds'], ['Photo mode and time-lapse']],
+  [['Autosave slots and crash recovery'], ['Larger zoos and a mod menu'], ['The game in your browser']],
+];
+const todoHtml = ([x, e]) => `<div class="todo" style="white-space:normal;align-items:flex-start;margin-bottom:34px"><div class="box" style="margin-top:4px"></div><span>${x}${e ? ` <em>${e}</em>` : ''}</span></div>`;
+TODO.forEach((g, i) => { $('s11g' + i).innerHTML = g.map(todoHtml).join(''); });
+const S11 = [0, 1].map(i => $('s11g' + i));
+
+// [scene, first beat, end beat]; one point per 3 beats (2 s) or more, last point held 4 beats or more
+const SC = [['s1', 0, 4], ['s2', 4, 12], ['s3', 12, 17], ['s4', 17, 26], ['s5', 26, 34], ['s6', 34, 45], ['s7', 45, 56], ['s8', 56, 64], ['s9', 64, 77], ['s10', 77, 85], ['s11', 85, 97], ['s15', 97, 111], ['s12', 111, 120], ['s13', 120, 999]];
+const exitK = (t, e) => e > 900 ? 0 : easeInOut(prog(t, b(e) - .3, b(e)));
+
+window.render = async function (t) {
+  pend.length = 0;
+  for (const [id, a, e] of SC) $(id).style.display = (t >= b(a) && t < b(e)) ? 'block' : 'none';
+  const page = (id, a, e) => { const out = exitK(t, e); return [1 - out, -out * 40]; };
+
+  // S1 menu, 0-4
+  if (t < b(4)) {
+    $('s1img').style.transformOrigin = '50% 30%';
+    $('s1img').style.transform = `scale(${lerp(1.12, 1, easeOut(t / b(4)))})`;
+    const k = pop(t, .75, .35);
+    set($('s1tag'), clamp(k * 3), `translateX(-50%) rotate(${lerp(-12, -3, k)}deg) scale(${lerp(1.6, 1, k)})`);
+  }
+  // S2 4:3 -> wide, 4-12
+  if (t >= b(4) && t < b(12)) {
+    const lt = t - b(4), wide = t >= b(8);
+    clip($('s2a'), 'c43', lt); clip($('s2b'), 'cwide', lt);
+    $('s2a').style.display = wide ? 'none' : 'block'; $('s2b').style.display = wide ? 'block' : 'none';
+    const o = easeInOut(prog(t, b(8), b(8) + .35));
+    $('s2barL').style.transform = `translateX(${-260 * o}px)`; $('s2barR').style.transform = `translateX(${260 * o}px)`;
+    $('s2barL').style.display = $('s2barR').style.display = wide ? 'block' : 'none';
+    $('s2b').style.transform = `scale(${lerp(1.05, 1, easeOut(prog(t, b(8), b(8) + .5)))})`;
+    $('s2flash').style.opacity = wide ? .7 * (1 - prog(t, b(8), b(8) + .25)) : (1 - prog(t, b(4), b(4) + .15));
+    set($('s2t1'), wide ? 0 : fin(t, 4.25), `translateY(${lerp(-20, 0, fin(t, 4.25))}px)`);
+    set($('s2t2'), fin(t, 8.25), `translateY(${lerp(-20, 0, fin(t, 8.25))}px)`);
+    const bd = fin(t, 8);
+    set($('s2band'), bd, `translateX(-50%) translateY(${lerp(40, 0, bd)}px)`);
+    [8, 8.5, 9].forEach((n, i) => popIn($('s2w' + (i + 1)), t, n, 30));
+  }
+  // S3 cover, 12-17
+  if (t >= b(12) && t < b(17)) {
+    const [m, up0] = page('s3', 12, 17), up = `translateY(${up0}px)`;
+    clip($('s3img'), 'cwide', t - b(12), 80);
+    $('s3rule').style.width = 1920 * easeInOut(prog(t, b(12), b(12) + .4)) + 'px';
+    set($('s3run'), fin(t, 12.2) * m);
+    L3.forEach((s, i) => { const k = back(prog(t, b(12) + .1 + i * .05, b(12) + .45 + i * .05)); set(s, clamp(k * 3) * m, `translateY(${lerp(-90, 0, k) + up0}px)`); });
+    const st = fin(t, 12.75); set($('s3strap'), st * m, `translateY(${lerp(24, 0, st) + up0}px)`);
+    const sb = fin(t, 13.25); set($('s3sub'), sb * m, `translateY(${lerp(20, 0, sb) + up0}px)`);
+    const fg = fin(t, 12, .5); set($('s3fig'), fg * m, `translateX(${lerp(160, 0, fg)}px) rotate(${lerp(4, 0, fg)}deg) ${up}`);
+    set($('s3cap'), fin(t, 12.5) * m, up);
+    const sl = pop(t, 13.75); set($('s3seal'), clamp(prog(t, b(13.75), b(13.75) + .08)) * m, `rotate(${lerp(-18, 9, sl)}deg) scale(${lerp(1.7, 1, sl)}) ${up}`);
+  }
+  // S4 platforms, 17-26
+  if (t >= b(17) && t < b(26)) {
+    const [m, up] = page('s4', 17, 26);
+    set($('s4chap'), fin(t, 17) * m);
+    const h = fin(t, 17); set($('s4h'), h * m, `translateY(${lerp(30, 0, h) + up}px)`);
+    set($('s4l'), fin(t, 17.5) * m, `translateY(${up}px)`);
+    [18.5, 19, 19.5].forEach((n, i) => { const k = pop(t, n); set($('s4c' + i), clamp(k * 3) * m, `translateY(${lerp(110, 0, k) + up}px) rotate(${lerp(-3 + i * 3, 0, k)}deg)`); });
+    [22, 22.5].forEach((n, i) => { const k = pop(t, n); set($('s4p' + (i + 1)), clamp(k * 3) * m, `translateX(${lerp(-60, 0, k)}px) translateY(${up}px)`); });
+  }
+  // S5 slider, 26-34
+  if (t >= b(26) && t < b(34)) {
+    const lt = t - b(26);
+    const z = lerp(1, 1.06, easeInOut(lt / b(8)));
+    for (const id of ['s5ia', 's5ib']) { $(id).style.transformOrigin = '560px 700px'; $(id).style.transform = `scale(${z})`; }
+    let x;
+    if (lt < .3) x = 1990;
+    else if (lt < 1.3) x = lerp(1990, 640, easeInOut(prog(lt, .3, 1.3)));
+    else if (lt < 2.0) x = lerp(640, 1250, easeInOut(prog(lt, 1.3, 2.0)));
+    else x = lerp(1250, 960, easeInOut(prog(lt, 2.0, 2.7)));
+    $('s5b').style.clipPath = `inset(0 0 0 ${x}px)`; $('s5div').style.left = x + 'px';
+    set($('s5t1'), fin(t, 26.2), `translateY(${lerp(-20, 0, fin(t, 26.2))}px)`);
+    set($('s5t2'), fin(t, 27.5), `translateY(${lerp(-20, 0, fin(t, 27.5))}px)`);
+    const bd = fin(t, 28); set($('s5band'), bd, `translateX(-50%) translateY(${lerp(40, 0, bd)}px)`);
+    popIn($('s5w1'), t, 28, 30); popIn($('s5w2'), t, 28.5, 30);
+    set($('s5sub'), fin(t, 30));
+  }
+  // S6 bugs, 34-45
+  if (t >= b(34) && t < b(45)) {
+    const [m, up] = page('s6', 34, 45);
+    set($('s6chap'), fin(t, 34) * m);
+    const h = fin(t, 34); set($('s6h'), h * m, `translateY(${lerp(30, 0, h) + up}px)`);
+    [35, 38, 41].forEach((n, i) => { const k = pop(t, n); set($('s6r' + i), clamp(k * 3) * m, `translateX(${lerp(-80, 0, k)}px) translateY(${up}px)`); });
+    const c = fin(t, 38.25); set($('s6list'), c * m, `translateY(${lerp(60, 0, c) + up}px) rotate(${lerp(3, 1, c)}deg)`);
+    S6I.forEach(el => set(el, 1));
+  }
+  // S7 full game, 45-56
+  if (t >= b(45) && t < b(56)) {
+    const [m, up] = page('s7', 45, 56);
+    set($('s7chap'), fin(t, 45) * m);
+    const h = fin(t, 45); set($('s7h'), h * m, `translateY(${lerp(30, 0, h) + up}px)`);
+    S7R.forEach((el, i) => { const k = pop(t, 46 + 3 * i); set(el, clamp(k * 3) * m, `translateX(${lerp(-60, 0, k)}px) translateY(${up}px)`); });
+    const seg = b(11 / 3), ci = clamp(Math.floor((t - b(45)) / seg), 0, 2), [nm, cap, st] = S7C[ci];
+    const lt = t - b(45) - ci * seg;
+    clip($('s7img'), nm, lt, st, nm === 'dolphin' ? 7.5 : 15);
+    const fg = fin(t, 45, .45);
+    $('s7img').style.transform = `scale(${lerp(1.06, 1, easeOut(lt / .4))})`;
+    set($('s7fig'), fg * m, `translateY(${lerp(80, 0, fg) + up}px)`);
+    set($('s7cap'), fg * m, `translateY(${up}px)`);
+    $('s7no').textContent = 'Fig. 3.' + (ci + 1); $('s7ct').textContent = cap;
+  }
+  // S8 comforts, 56-64
+  if (t >= b(56) && t < b(64)) {
+    const [m, up] = page('s8', 56, 64);
+    set($('s8chap'), fin(t, 56) * m);
+    const h = fin(t, 56); set($('s8h'), h * m, `translateY(${lerp(30, 0, h) + up}px)`);
+    S8R.forEach((el, i) => { const k = pop(t, 57 + 3 * i); set(el, clamp(k * 3) * m, `translateX(${lerp(-60, 0, k)}px) translateY(${up}px)`); });
+    const fg = fin(t, 56.3, .45); set($('s8fig'), fg * m, `translateX(${lerp(140, 0, fg)}px) rotate(${lerp(3, 0, fg)}deg) translateY(${up}px)`);
+    set($('s8cap'), fg * m, `translateY(${up}px)`);
+  }
+  // S9 enhanced, 64-77 (choice 64-70, ultrawide 70-77)
+  if (t >= b(64) && t < b(77)) {
+    set($('s9chap'), fin(t, 64));
+    const h = pop(t, 64); set($('s9h'), clamp(h * 3), `translateY(${lerp(50, 0, h)}px)`);
+    const cd = pop(t, 65); set($('s9card'), clamp(cd * 3), `translateY(${lerp(80, 0, cd)}px) rotate(${lerp(3, 0, cd)}deg)`);
+    set($('s9cap'), fin(t, 65.5));
+    set($('s9l'), fin(t, 66));
+    const dk = t >= b(70);
+    $('s9dark').style.display = dk ? 'block' : 'none';
+    if (dk) {
+      clip($('s9img'), 'cultra', t - b(70), 20);
+      const w = easeOut(prog(t, b(70), b(70) + .45));
+      $('s9img').style.clipPath = `inset(0 ${lerp(50, 0, w)}% 0 ${lerp(50, 0, w)}%)`;
+      $('s9img').style.transformOrigin = '0% 100%'; $('s9img').style.transform = `scale(${lerp(1.08, 1.11, prog(t, b(70), b(77)))})`;
+      set($('s9t'), fin(t, 70.5), `translateY(${lerp(-20, 0, fin(t, 70.5))}px)`);
+      const bd = fin(t, 71); set($('s9band'), bd, `translateX(-50%) translateY(${lerp(40, 0, bd)}px)`);
+      [71, 71.5, 72].forEach((n, i) => popIn($('s9w' + (i + 1)), t, n, 30));
+    }
+  }
+  // S10 scale, 77-85
+  if (t >= b(77) && t < b(85)) {
+    const flips = [77, 79.5, 82], step = t < b(79.5) ? 0 : t < b(82) ? 1 : 2, ts = b(flips[step]);
+    ['s10a', 's10b', 's10c'].forEach((id, i) => {
+      $(id).style.display = i === step ? 'block' : 'none';
+      $(id).style.transformOrigin = '20% 20%';
+      $(id).style.transform = `scale(${lerp(1.035, 1, easeOut(prog(t, ts, ts + .4)))})`;
+    });
+    [...$('s10seg').children].forEach((s, i) => { s.style.background = i === step ? 'var(--brass)' : 'transparent'; s.style.color = i === step ? '#fff' : 'var(--ink)'; });
+    const p = pop(t, 77.3); set($('s10panel'), clamp(p * 3), `translateY(${lerp(80, 0, p)}px)`);
+  }
+  // S11 planned, 85-97: two groups of three, 5 beats apart
+  if (t >= b(85) && t < b(97)) {
+    const [m, up] = page('s11', 85, 97);
+    set($('s11chap'), fin(t, 85) * m);
+    const h = fin(t, 85); set($('s11h'), h * m, `translateY(${lerp(30, 0, h) + up}px)`);
+    const sk = pop(t, 85.5, .35); set($('s11stamp'), clamp(prog(t, b(85.5), b(85.5) + .08)) * m, `rotate(${lerp(-14, -2, sk)}deg) scale(${lerp(1.6, 1, sk)}) translateY(${up}px)`);
+    S11.forEach((g, i) => { [...g.children].forEach((el, j) => { const k = pop(t, 86.5 + 5 * i + .25 * j); set(el, clamp(k * 3) * m, `translateY(${lerp(40, 0, k) + up}px)`); }); });
+  }
+  // S15 multiplayer, 97-111: one card per 3 beats
+  if (t >= b(97) && t < b(111)) {
+    const [m, up] = page('s15', 97, 111);
+    set($('s15chap'), fin(t, 97) * m);
+    const h = fin(t, 97); set($('s15h'), h * m, `translateY(${lerp(30, 0, h) + up}px)`);
+    const sk = pop(t, 97.5, .35); set($('s15stamp'), clamp(prog(t, b(97.5), b(97.5) + .08)) * m, `rotate(${lerp(-14, -2, sk)}deg) scale(${lerp(1.6, 1, sk)}) translateY(${up}px)`);
+    [98.5, 101.5, 104.5, 107].forEach((n, i) => { const k = pop(t, n); set($('s15c' + i), clamp(k * 3) * m, `translateY(${lerp(80, 0, k) + up}px) rotate(${lerp(i % 2 ? 3 : -3, 0, k)}deg)`); });
+  }
+  // S12 sister, 111-120
+  if (t >= b(111) && t < b(120)) {
+    const [m, up] = page('s12', 111, 120);
+    set($('s12chap'), fin(t, 111) * m);
+    const a = pop(t, 111.3), c = pop(t, 112);
+    set($('s12a'), clamp(a * 3) * m, `translateX(${lerp(-200, 0, a)}px) rotate(${lerp(-6, -2, a)}deg) translateY(${up}px)`);
+    set($('s12b'), clamp(c * 3) * m, `translateX(${lerp(200, 0, c)}px) rotate(${lerp(6, 2, c)}deg) translateY(${up}px)`);
+    const hk = pop(t, 112.5, .3), beat = 1 + .06 * Math.max(0, Math.sin(Math.PI * ((t / BEAT) % 1)) ** 8);
+    set($('s12heart'), clamp(hk * 3) * m, `scale(${lerp(0, 1, hk) * beat}) translateY(${up}px)`);
+    const h = fin(t, 113.25); set($('s12h'), h * m, `translateY(${lerp(30, 0, h) + up}px)`);
+    set($('s12l'), fin(t, 114.25) * m, `translateY(${up}px)`);
+    const u = pop(t, 116); set($('s12url'), clamp(u * 3) * m, `translateX(-50%) scale(${lerp(.85, 1, u)}) translateY(${up}px)`);
+  }
+  // S13 outro, 120-end (music hit at 128)
+  if (t >= b(120)) {
+    const lt = t - b(120);
+    $('s13').style.transform = `scale(${lerp(1, 1.02, easeInOut(lt / 8))})`;
+    const l = fin(t, 120, .4); set($('s13left'), l, `translateX(${lerp(-60, 0, l)}px)`);
+    L13.forEach((s, i) => { const k = back(prog(t, b(121) + i * .05, b(121) + .35 + i * .05)); set(s, clamp(k * 3), `translateY(${lerp(80, 0, k)}px)`); });
+    set($('s13meta'), fin(t, 121.75));
+    const u = pop(t, 122.5); set($('s13url'), clamp(u * 3), `scale(${lerp(.85, 1, u)})`);
+    const sk = pop(t, 124, .35); set($('s13stamp'), clamp(prog(t, b(124), b(124) + .08)), `rotate(${lerp(-16, -3, sk)}deg) scale(${lerp(1.7, 1, sk)})`);
+    set($('s13legal'), fin(t, 122));
+  }
+  await Promise.all(pend);
+};
+window.ready = (async () => {
+  for (const f of ['800 100px Jost', '500 100px Jost', '600 100px Jost', '700 100px Jost', 'italic 400 100px Crimson', '400 100px Crimson', '600 100px Crimson']) await document.fonts.load(f);
+  await document.fonts.ready;
+  await Promise.all([...document.images].filter(i => i.getAttribute('src')).map(i => i.decode().catch(() => {})));
+  return true;
+})();
+</script>
+</body></html>

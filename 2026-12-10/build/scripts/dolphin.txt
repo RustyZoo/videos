@@ -1,0 +1,36 @@
+1 zoom out
+2 scroll 1 0
+3 scroll 1 0
+4 scroll 1 0
+5 scroll 1 0
+8 mouse 25 80
+9 down
+10 up
+12 mouse 115 42
+13 down
+14 up
+16 mouse 90 86
+17 down
+18 up
+20 mouse 100 150
+21 wheel -3
+24 mouse 130 238
+25 down
+26 up
+28 mouse 340 520
+29 down
+30 up
+32 mouse 300 500
+33 down
+34 up
+36 key escape
+38 mouse 172 17
+39 down
+40 up
+42 zoom in
+43 scroll -1 0
+44 scroll -1 0
+45 scroll -1 0
+46 scroll 0 1
+47 scroll 0 1
+48 mouse 900 100

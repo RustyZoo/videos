@@ -1,0 +1,6 @@
+1 key delete
+2 mouse 540 495
+3 down
+4 up
+6 key y
+10 mouse 900 100

@@ -1,0 +1,14 @@
+56 mouse 25 175
+57 down
+58 up
+60 mouse 70 120
+61 down
+62 up
+66 mouse 140 160
+67 down
+68 up
+72 mouse 600 250
+78 down
+79 up
+82 key escape
+84 mouse 900 650
